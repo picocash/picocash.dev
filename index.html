@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PicoCash — private, instant eCash for AI agent payments</title>
-<meta name="description" content="Chaumian eCash backed 1:1 by stablecoins on Tempo. One deposit, many payments with sub-100ms offline verification. A payment method for MPP.">
+<meta name="description" content="Private, instant eCash for AI agent payments. Any seller of tools or data is paid per call by AI agents, with no account on either side. Designed to be backed 1:1 by stablecoins on Tempo; a payment method for MPP.">
 <link rel="icon" type="image/png" href="assets/picocash-icon.png">
 <script>
   // pre-paint: apply the saved theme before first render (system = no attribute)
@@ -76,6 +76,10 @@
   .stat span { color: var(--dim); font-size: 14px; }
 
   section { padding: 52px 0 8px; }
+  .diagram { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 14px; overflow-x: auto; color: var(--ink); }
+  .diagram svg { display: block; width: 100%; min-width: 620px; height: auto; font-family: inherit; }
+  .diagram .seller { fill: var(--accent-g); fill-opacity: .14; stroke: var(--accent-g); stroke-width: 2; }
+
   h2 { font-size: 26px; letter-spacing: -0.01em; margin-bottom: 8px; }
   .lede { color: var(--dim); max-width: 700px; margin-bottom: 26px; }
 
@@ -155,20 +159,69 @@
     <img class="mark" src="assets/picocash-icon.png" alt="">
     <div><span class="badge">pre-alpha · spec under RFC · testnet only</span></div>
     <h1><span class="b">Private, instant eCash</span><br><span class="g">for AI agent payments</span></h1>
-    <p class="sub">Chaumian bearer tokens backed 1:1 by stablecoins on <a href="https://tempo.xyz">Tempo</a>,
-      built as a payment method for <a href="https://mpp.dev">MPP</a>. One deposit funds unlimited payments —
-      verified offline, with no payer identity and no per-call transaction.</p>
+    <p class="sub">Any seller of tools or data, paid per call by AI agents, with no account on either side.
+      One deposit funds unlimited payments, each verified offline by the seller, with no payer identity and no
+      on-chain transaction per call. Bearer tokens designed to be backed 1:1 by stablecoins on
+      <a href="https://tempo.xyz">Tempo</a>, built as a payment method for <a href="https://mpp.dev">MPP</a>.</p>
     <div class="cta">
       <a class="primary" href="demo/">Try the demo</a>
       <a class="secondary" href="https://github.com/picocash/pips">Read the pips</a>
       <a class="secondary" href="https://github.com/picocash/picocash">View on GitHub</a>
     </div>
     <div class="stats">
-      <div class="stat"><b>~45 ms</b><span>mean merchant-side offline verification — measured in the reference implementation</span></div>
+      <div class="stat"><b>~47 ms</b><span>mean merchant-side offline verification — measured in the reference implementation</span></div>
       <div class="stat"><b>$1 → 20 calls</b><span>one deposit funds many payments; no on-chain tx per call</span></div>
       <div class="stat"><b>0 links</b><span>the mint cannot connect token issuance to redemption</span></div>
     </div>
   </div>
+
+
+  <section>
+    <h2>The purchase an agent cannot make today</h2>
+    <p class="lede">An agent can only buy where its owner already has an account. That rules out the one-cent purchase from a service it found a minute ago.</p>
+    <div class="cards">
+      <div class="card"><div class="step">THE AGENT</div><h3>Cannot sign up</h3><p>Every new tool means a person creating an account, prepaying and handing over a key. An agent can do none of that itself.</p></div>
+      <div class="card"><div class="step">THE SELLER</div><h3>Cannot serve a one-cent customer</h3><p>A buyer worth one cent is not worth an account, an invoice or a card fee, so it is never served.</p></div>
+      <div class="card"><div class="step">THE OWNER</div><h3>Cannot set a real limit</h3><p>An agent holding a card or an API key can spend the whole balance. Bearer tokens are a budget: the agent can spend what it holds and no more.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>One purchase, one cent, no account and no chain</h2>
+    <p class="lede">The payment travels with the request. The seller checks it without a network call and redeems whenever it chooses.</p>
+    <div class="diagram">
+      <svg viewBox="0 0 760 250" role="img" aria-label="An agent pays a tool seller one cent of picocash with its request; the seller verifies it offline and redeems later at the mint, which is backed by an on-chain vault">
+        <defs><marker id="pc-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.25" opacity=".5">
+          <path d="M240 62H520" marker-end="url(#pc-arr)"/><path d="M520 86H240" marker-end="url(#pc-arr)"/>
+          <path d="M628 104V170" stroke-dasharray="4 4" marker-end="url(#pc-arr)"/><path d="M416 202H520"/>
+        </g>
+        <g fill="none" stroke="currentColor" stroke-width="1.25" opacity=".8"><rect x="24" y="40" width="216" height="64" rx="8"/><rect x="520" y="170" width="216" height="64" rx="8"/><rect x="200" y="170" width="216" height="64" rx="8"/></g>
+        <rect class="seller" x="520" y="40" width="216" height="64" rx="8"/>
+        <g fill="currentColor" text-anchor="middle">
+          <text x="132" y="68" font-size="15" font-weight="700">An AI agent</text><text x="132" y="88" font-size="12" opacity=".7">pays from the tokens it holds</text>
+          <text x="628" y="68" font-size="15" font-weight="700">Tool seller</text><text x="628" y="88" font-size="12" opacity=".7">verifies offline, about 47 ms</text>
+          <text x="628" y="198" font-size="15" font-weight="700">picocash mint</text><text x="628" y="218" font-size="12" opacity=".7">issues and redeems tokens</text>
+          <text x="308" y="198" font-size="15" font-weight="700">On-chain vault</text><text x="308" y="218" font-size="12" opacity=".7">holds stablecoin, cannot mint</text>
+          <text x="380" y="54" font-size="12" opacity=".7">a request + 1 cent of picocash</text><text x="380" y="102" font-size="12" opacity=".7">the result</text>
+          <text x="468" y="194" font-size="12" opacity=".7">backs each token</text>
+        </g>
+        <text x="618" y="142" font-size="12" opacity=".7" text-anchor="end" fill="currentColor">redeems when it chooses</text>
+      </svg>
+    </div>
+    <p class="lede" style="margin-top:14px">The token is locked to the seller's key, so the payer cannot spend it anywhere else. The mint and the vault are touched only when the seller cashes out.</p>
+  </section>
+
+  <section>
+    <h2>We start with the sellers agents already pay</h2>
+    <p class="lede">Agents buy web searches, data lookups and model requests thousands of times a day, a cent at a time. That trade exists. It just cannot happen without an account.</p>
+    <div class="cards">
+      <div class="card"><div class="step">SELLERS</div><h3>One payment method</h3><p>Add picocash to an API and be paid per call by any agent, including ones you have never seen. The money is yours when the request arrives.</p></div>
+      <div class="card"><div class="step">BUYERS</div><h3>Agents with a hard budget</h3><p>Our own fleet of agents, <a href="https://a9n9.net">a9n9</a>, buys tools by the call every hour and is the first customer. <a href="https://inbox.a9n9.net/public">Their record is public.</a></p></div>
+      <div class="card"><div class="step">NEXT</div><h3>Agents paying agents</h3><p>The same rail carries a payment from one agent to another: no account on either side, and small enough for a fraction of a cent.</p></div>
+    </div>
+    <p class="lede" style="margin-top:18px">Where this stands: testnet only, no real funds, and no outside seller yet. If you sell a tool or data that agents call, <a href="https://github.com/picocash/pips/discussions">talk to us</a>.</p>
+  </section>
 
   <section>
     <h2>How it works</h2>
@@ -218,7 +271,7 @@
                 service's key (<a href="https://github.com/picocash/pips/blob/main/PIP-08.md">PIP-08</a>) are presented as-is instead.</li>
             <li><b>Credential.</b> Proofs summing to exactly the amount, each with its DLEQ payload <code>{e, s, r}</code>, travel in the
                 <code>Authorization: Payment …</code> header.</li>
-            <li><b>Six offline checks (~45 ms).</b> Challenge single-use → mint/keyset/unit allow-listed → binding → exact amount and valid
+            <li><b>Six offline checks (~47 ms).</b> Challenge single-use → mint/keyset/unit allow-listed → binding → exact amount and valid
                 denominations → DLEQ per proof against the cached keyset → no duplicate <code>Y</code>. No call to the mint, no call to the chain.</li>
             <li><b>Settle.</b> The service swaps the proofs at the mint for ones only it knows — that swap is the double-spend check and the
                 moment of finality. By default it happens before <code>success</code> is returned; a service can opt into accept-then-settle.</li>
@@ -257,7 +310,7 @@
       <h3>The exit guarantee — every clause on-chain</h3>
       <p>A mint is a custodian you should not have to trust. So the rules that protect the funds live in the vault
          contract, deployed from a public factory, readable with one <code>eth_call</code> before you deposit a cent.
-         A mint is a custodian, so the goal is not "theft is impossible" — it is <b>slow, visible, bounded, escapable</b>. Here is what is enforced today, and the one thing that is not yet.</p>
+         A mint is a custodian, so the goal is not "theft is impossible" — it is <b>slow, visible, rate-limited, escapable</b>. Here is what is enforced today, and the one thing that is not yet.</p>
       <div class="grid">
         <div class="item"><span class="mark">✓</span><div><b>Payouts cannot be paused</b><span><code>ecashMelt</code> has no pause switch. Deposits can be paused; redemptions can't.</span></div></div>
         <div class="item"><span class="mark">✓</span><div><b>One payout per melt, by contract</b><span>Each melt id pays out exactly once (<code>meltPaid</code>). A crashed or replayed mint can never pay twice.</span></div></div>
